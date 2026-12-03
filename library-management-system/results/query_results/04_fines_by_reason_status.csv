@@ -1,0 +1,8 @@
+fine_reason,status,fines,amount
+damaged,paid,12,18000.00
+damaged,unpaid,4,6000.00
+lost,paid,2,7000.00
+lost,unpaid,2,10100.00
+overdue,paid,48,83000.00
+overdue,unpaid,30,69600.00
+overdue,waived,4,7200.00

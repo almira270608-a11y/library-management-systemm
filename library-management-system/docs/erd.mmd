@@ -1,0 +1,57 @@
+erDiagram
+    branches ||--o{ employees : "works at"
+    branches ||--o{ readers : "home branch"
+    branches ||--o{ book_copies : "holds"
+    branches ||--o{ reservations : "pickup"
+    publishers ||--o{ books : "publishes"
+    categories ||--o{ books : "classifies"
+    books ||--o{ book_authors : ""
+    authors ||--o{ book_authors : ""
+    books ||--o{ book_copies : "has copies"
+    books ||--o{ reservations : "reserved"
+    readers ||--o{ reservations : "makes"
+    readers ||--o{ borrowings : "borrows"
+    book_copies ||--o{ borrowings : "lent"
+    employees ||--o{ borrowings : "issues"
+    borrowings ||--o| returns : "closed by"
+    employees ||--o{ returns : "accepts"
+    borrowings ||--o{ fines : "causes"
+    readers ||--o{ fines : "owes"
+    readers ||--o{ payments : "pays"
+    fines ||--o{ payments : "settled by"
+    employees ||--o{ payments : "receives"
+
+    readers { int reader_id PK
+      string card_number UK
+      string first_name
+      string last_name
+      string status
+      int branch_id FK }
+    books { int book_id PK
+      string title
+      string isbn UK
+      int publisher_id FK
+      int category_id FK }
+    book_copies { int copy_id PK
+      int book_id FK
+      int branch_id FK
+      string inventory_number UK
+      string status }
+    borrowings { int borrowing_id PK
+      int copy_id FK
+      int reader_id FK
+      int employee_id FK
+      date due_date
+      date return_date }
+    returns { int return_id PK
+      int borrowing_id FK
+      date return_date }
+    fines { int fine_id PK
+      int borrowing_id FK
+      int reader_id FK
+      numeric fine_amount
+      string status }
+    payments { int payment_id PK
+      int reader_id FK
+      int fine_id FK
+      numeric amount }

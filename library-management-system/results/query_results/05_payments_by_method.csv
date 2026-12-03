@@ -1,0 +1,5 @@
+payment_method,payments,amount
+cash,84,137450.00
+card,83,154350.00
+online,82,130800.00
+transfer,15,25050.00
